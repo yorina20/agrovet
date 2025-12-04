@@ -1,0 +1,104 @@
+<div class="tabla-container mat-elevation-z2">
+
+  <div class="tabla-header">
+    <h3 class="titulo">Proveedores</h3>
+
+    <!-- Buscador -->
+    <mat-form-field appearance="outline" class="buscador">
+      <mat-label>Buscar proveedor</mat-label>
+      <input
+        matInput
+        (keyup)="applyFilter($event)"
+        placeholder="Buscar..."
+      />
+      <button mat-icon-button matSuffix>
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <!-- Eliminar seleccionados -->
+    <button
+      mat-icon-button
+      color="warn"
+      matTooltip="Eliminar seleccionados"
+      (click)="eliminarSeleccionados()"
+    >
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tabla-wrapper">
+    <table mat-table [dataSource]="dataSource" class="tabla-categorias">
+
+      <!-- Checkbox selección -->
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-checkbox (change)="toggleAll($event)"></mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <mat-checkbox [(ngModel)]="element.seleccionado"></mat-checkbox>
+        </td>
+      </ng-container>
+
+      <!-- ID -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.id }}
+        </td>
+      </ng-container>
+
+      <!-- NOMBRE -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.name }}
+        </td>
+      </ng-container>
+
+      <!-- RUC -->
+      <ng-container matColumnDef="ruc">
+        <th mat-header-cell *matHeaderCellDef> RUC </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.ruc }}
+        </td>
+      </ng-container>
+
+      <!-- TELÉFONO -->
+      <ng-container matColumnDef="phone">
+        <th mat-header-cell *matHeaderCellDef> Teléfono </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.phone || '-' }}
+        </td>
+      </ng-container>
+
+      <!-- EMAIL -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef> Email </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.email || '-' }}
+        </td>
+      </ng-container>
+
+      <!-- ACCIONES -->
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let element" class="acciones-col">
+          <button mat-icon-button color="primary" (click)="editar(element)">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Filas -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    </table>
+  </div>
+
+  <!-- Paginador -->
+  <mat-paginator [pageSizeOptions]="[5]" showFirstLastButtons></mat-paginator>
+
+</div>

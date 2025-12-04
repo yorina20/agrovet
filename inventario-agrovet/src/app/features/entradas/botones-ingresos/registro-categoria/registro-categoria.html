@@ -1,0 +1,20 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title>Registro de Categoría</h2>
+  <button mat-icon-button color="warn" (click)="cancelar()" aria-label="Cerrar">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="formCategoria">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre de categoría</mat-label>
+      <input matInput formControlName="name" /> <!-- CAMBIADO -->
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button color="warn" (click)="cancelar()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

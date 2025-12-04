@@ -1,0 +1,10 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <span class="title">Agrovet Campo Seguro</span>
+  <span class="spacer"></span>
+
+  <span class="user-role">{{ rol | titlecase }}</span>
+
+  <button mat-icon-button (click)="logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>

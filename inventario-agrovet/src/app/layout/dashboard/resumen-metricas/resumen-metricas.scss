@@ -1,0 +1,42 @@
+.resumen-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgb(17, 16, 16);
+      text-align: center;
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      mat-icon {
+        font-size: 48px;
+        margin-bottom: 8px;
+      }
+
+      h3 {
+        margin: 0;
+        font-weight: 600;
+      }
+
+      p {
+        font-size: 1.3rem;
+        margin: 4px 0 0;
+      }
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    .entradas { background-color: #d0f3d1; }
+    .salidas { background-color: #f1d9c2; }
+    .productos { background-color: #cbe5fd; }
+    .usuarios { background-color: #eacdf2; }

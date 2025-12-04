@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>Registrar Unidad de Medida</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="formulario-unit">
+
+    <mat-form-field appearance="fill">
+      <mat-label>Nombre de la unidad</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Abreviatura</mat-label>
+      <input matInput formControlName="abbreviation">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Cantidad de contenido</mat-label>
+      <input matInput type="number" formControlName="content_quantity" min="1">
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cerrar()">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="guardar()">
+    Guardar
+  </button>
+</mat-dialog-actions>

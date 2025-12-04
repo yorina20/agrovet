@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+
+/* Contenido de la tarjeta */
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Filas de formulario */
+.row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Campos dentro de la fila */
+mat-form-field {
+  flex: 1 1 200px;
+  min-width: 150px;
+}
+
+/* Detalles de productos */
+.detail-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+/* Subtotal y botones */
+.detail-row mat-form-field {
+  flex: 1 1 120px;
+}
+
+.detail-row button {
+  margin-top: 10px;
+}
+
+/* Botón de agregar producto */
+button[color="primary"] {
+  margin-top: 10px;
+}
+
+/* Acciones de la tarjeta */
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 600px) {
+  .row,
+  .detail-row {
+    flex-direction: column;
+  }
+
+  .detail-row mat-form-field {
+    flex: 1 1 100%;
+  }
+}

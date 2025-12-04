@@ -1,0 +1,46 @@
+/* ✅ Angular Material 20 - Tema personalizado Agrovet */
+@use "@angular/material" as mat;
+
+// Importa las funciones base del sistema de Material
+@include mat.core();
+
+/* 🎨 Definición de paleta personalizada Agrovet */
+$agrovet-primary: mat.m2-define-palette(mat.$m2-green-palette, 500, 300, 700);
+$agrovet-accent: mat.m2-define-palette(mat.$m2-orange-palette, 400, 300, 600);
+$agrovet-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+/* 💡 Define el tema claro */
+$agrovet-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $agrovet-primary,
+    accent: $agrovet-accent,
+    warn: $agrovet-warn,
+  ),
+  typography: mat.m2-define-typography-config(),
+));
+
+/* 🚀 Aplica el tema global */
+@include mat.all-component-themes($agrovet-theme);
+
+html, body {
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+
+/* Asegurar que el contenedor de Material ocupe toda la pantalla */
+mat-sidenav-container,
+mat-sidenav,
+mat-sidenav-content {
+  height: 100%;
+}
+
+/* IMPORTANTE: permitir que los hijos flexibles no desborden */
+/* cualquier contenedor principal que sea flex y contenga el main debe permitir min-height: 0 */
+mat-sidenav-content,
+mat-sidenav-content > main,
+.main-content,
+:root {
+  min-height: 0;
+}

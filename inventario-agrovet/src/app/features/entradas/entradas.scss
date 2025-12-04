@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+/* 🔹 Contenedor general */
+.entradas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: #f5f6fa;
+}
+
+/* 🔹 Botones y tabla principal */
+app-botones-ingreso,
+app-tabla-ingreso {
+  width: 100%;
+}
+
+/* 🔹 Contenedor de las tablas secundarias */
+.tablas-secundarias {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr; /* subcategoría más pequeña, categoría más grande */
+  gap: 1.2rem;
+  align-items: start;
+}
+
+/* 🔹 Cuadros individuales */
+app-tabla-subcategorias,
+app-tabla-categorias,
+tabla-proveedor,
+tabla-medida,
+tabla-presentacion {
+  display: block;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+}
+
+/* 🔹 Responsividad */
+@media (max-width: 900px) {
+  .tablas-secundarias {
+    grid-template-columns: 1fr; /* Se apilan en pantallas pequeñas */
+  }
+}

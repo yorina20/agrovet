@@ -1,0 +1,91 @@
+<div class="header">
+  <h2>Registrar Producto</h2>
+  <button mat-icon-button (click)="cerrar()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="content">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+
+    <!-- PASO 1 -->
+    <ng-container *ngIf="paso === 1">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput rows="2" formControlName="description"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Stock mínimo</mat-label>
+        <input matInput type="number" formControlName="min_stock" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Stock máximo</mat-label>
+        <input matInput type="number" formControlName="max_stock" />
+      </mat-form-field>
+    </ng-container>
+
+    <!-- PASO 2 -->
+    <ng-container *ngIf="paso === 2">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Categoría</mat-label>
+        <mat-select formControlName="category_id" (selectionChange)="onCategoriaChange($event.value)">
+          <mat-option *ngFor="let c of categorias" [value]="c.id">{{ c.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Subcategoría</mat-label>
+        <mat-select formControlName="subcategory_id">
+          <mat-option *ngFor="let s of subcategorias" [value]="s.id">{{ s.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Unidad</mat-label>
+        <mat-select formControlName="unit_id">
+          <mat-option *ngFor="let u of unidades" [value]="u.id">{{ u.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Grupo / Cluster</mat-label>
+        <mat-select formControlName="cluster_id">
+          <mat-option *ngFor="let g of clusters" [value]="g.id">{{ g.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Imagen -->
+      <div class="image-box">
+        <label class="img-btn">
+          <mat-icon>image</mat-icon> Elegir imagen
+          <input type="file" accept="image/*" (change)="onFileChange($event)" hidden>
+        </label>
+
+        <img *ngIf="imagenPreview" [src]="imagenPreview" class="preview" />
+      </div>
+    </ng-container>
+
+  </form>
+</div>
+
+<!-- ACCIONES -->
+<div class="actions">
+  <button mat-stroked-button color="warn" (click)="cerrar()">Cancelar</button>
+
+  <ng-container *ngIf="paso === 1">
+    <button mat-flat-button color="primary" type="button" (click)="siguiente()">Siguiente</button>
+  </ng-container>
+
+  <ng-container *ngIf="paso === 2">
+    <button mat-stroked-button color="primary" type="button" (click)="atras()">Atrás</button>
+    <button mat-flat-button color="primary" type="button" (click)="guardar()">Guardar</button>
+  </ng-container>
+</div>
+

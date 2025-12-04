@@ -1,0 +1,91 @@
+<div class="card p-4">
+  <h2>FORMULARIO DE ENTRADA</h2>
+
+  <div class="grid">
+    <div class="form-group">
+      <label>Proveedor:</label>
+      <select [(ngModel)]="proveedorId" name="proveedorId">
+        <option value="">Seleccione</option>
+        <option *ngFor="let prov of proveedores" [value]="prov.id">{{ prov.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Usuario:</label>
+      <input type="text" [value]="usuarioId" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Fecha:</label>
+      <input type="date" [value]="fechaHoy" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Número de Documento:</label>
+      <input type="text" [(ngModel)]="documentNumber" name="documentNumber" placeholder="Opcional">
+    </div>
+
+    <div class="form-group">
+      <label>Guía de Referencia:</label>
+      <input type="text" [(ngModel)]="referralGuide" name="referralGuide" placeholder="Opcional">
+    </div>
+  </div>
+
+  <hr>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Buscar producto</mat-label>
+    <input matInput [(ngModel)]="textoBusqueda" (input)="filtrarProductos($event)" [matAutocomplete]="auto" placeholder="Escribe para buscar..." name="busqueda">
+    <mat-autocomplete #auto="matAutocomplete">
+      <mat-option *ngFor="let prod of productosFiltrados" (click)="seleccionarProducto(prod)">
+        {{ prod.name }} — S/ {{ prod.purchase_price }}
+      </mat-option>
+      <mat-option *ngIf="!buscando && textoBusqueda && productosFiltrados.length === 0" disabled>
+        No encontrado — Registrar producto
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <hr>
+
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cant.</th>
+          <th>Precio</th>
+          <th>Vencimiento</th>
+          <th>Ubicación</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of detalles">
+          <td>{{ item.productName }}</td>
+          <td><input type="number" min="1" [(ngModel)]="item.quantity" (input)="actualizarSubtotal(item)" name="qty-{{item.tempId}}"></td>
+          <td><input type="number" min="0" [(ngModel)]="item.unit_price" (input)="actualizarSubtotal(item)" name="price-{{item.tempId}}"></td>
+          <td><input type="date" [(ngModel)]="item.expiration_date" name="exp-{{item.tempId}}"></td>
+          <td>
+            <select [(ngModel)]="item.storage_location" name="location-{{item.tempId}}">
+              <option value="principal">Local Principal</option>
+              <option value="secundario">Almacén Secundario</option>
+            </select>
+          </td>
+          <td>{{ item.subtotal | number:'1.2-2' }}</td>
+          <td><button class="danger" (click)="eliminarDetalle(item)">X</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="total">
+    <h3>Total: S/ {{ total | number:'1.2-2' }}</h3>
+  </div>
+
+  <div class="actions">
+    <button class="primary" (click)="registrarEntrada()">Registrar Entrada</button>
+  </div>
+</div>

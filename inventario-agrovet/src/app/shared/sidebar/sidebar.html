@@ -1,0 +1,30 @@
+<div class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="logo">
+    <img src="images/logo.png" alt="Logo" />
+
+    <button mat-icon-button (click)="toggleSidebar()" class="toggle-btn">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+
+  <mat-nav-list>
+
+    @for (item of menuItems; track item) {
+      <a
+        mat-list-item
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+
+        @if (!isCollapsed) {
+          <span class="label">
+            {{ item.label }}
+          </span>
+        }
+      </a>
+    }
+
+  </mat-nav-list>
+</div>

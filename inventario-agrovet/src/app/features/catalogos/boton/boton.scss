@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+.botones-container {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end; 
+  padding: 1rem 0;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    text-transform: none;
+    background-color: #6db4f3;
+    color: white;
+
+    &:hover {
+      background-color: #7bbef8; 
+    }
+  }
+}

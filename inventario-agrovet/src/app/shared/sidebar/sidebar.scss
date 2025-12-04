@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #28d146;
+  color: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+/* Estado colapsado */
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+
+  img {
+    width: 120px;
+    transition: width 0.3s ease, opacity 0.3s ease;
+  }
+
+  .toggle-btn {
+    color: #111010;
+    transition: transform 0.3s ease;
+  }
+}
+
+/* Cuando está colapsado */
+.sidebar.collapsed .logo {
+  justify-content: center;
+
+  img {
+    width: 40px;
+    opacity: 0.9;
+  }
+
+  .toggle-btn {
+    transform: translateX(-10px);
+  }
+}
+
+mat-nav-list a {
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.6rem 1rem;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+mat-nav-list a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar.collapsed mat-nav-list a {
+  justify-content: center;
+  gap: 0;
+}

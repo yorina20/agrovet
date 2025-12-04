@@ -1,0 +1,55 @@
+<div class="container mt-4">
+
+  <div class="kardex-header" style="display:flex; justify-content:space-between; align-items:center;">
+    
+    <h2 class="mb-3">KARDEX GENERAL</h2>
+
+    <!-- Botones de exportación -->
+    <div class="export-buttons" style="gap:8px; display:flex;">
+      <button mat-raised-button color="primary" (click)="exportExcel()">
+        <mat-icon>table_view</mat-icon> Exportar Excel
+      </button>
+
+      <button mat-raised-button color="accent" (click)="exportPDF()">
+        <mat-icon>picture_as_pdf</mat-icon> Exportar PDF
+      </button>
+    </div>
+
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="alert alert-info">Cargando...</div>
+
+  <!-- ERROR -->
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <!-- TABLA -->
+  <div class="table-responsive" *ngIf="kardexList.length > 0 && !loading">
+    <table class="table table-bordered table-hover table-sm">
+      
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Entrada</th>
+          <th>Salida</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let k of kardexList">
+          <td>{{ k.id }}</td>
+          <td>{{ k.entry_detail_id || '—' }}</td>
+          <td>{{ k.exit_detail_id || '—' }}</td>
+          <td>{{ k.created_at | date:'yyyy-MM-dd HH:mm' }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <div *ngIf="!loading && kardexList.length === 0" class="alert alert-warning">
+    No hay registros en el kardex.
+  </div>
+
+</div>

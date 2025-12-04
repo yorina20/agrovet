@@ -1,0 +1,17 @@
+/* layout: solo estructura mínima para que Material funcione */
+mat-sidenav-container {
+  height: 100%;
+}
+
+mat-sidenav-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+main {
+  /* main será el área que puede scrollear internamente si hace falta */
+  flex: 1 1 auto;
+  min-height: 0; /* CRUCIAL para evitar overflow */
+  overflow-y: auto; /* si quieres permitir scroll solo aquí */
+}

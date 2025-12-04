@@ -1,0 +1,38 @@
+<div class="card">
+
+  <!-- CABECERA -->
+  <div class="header">
+    <h2>Registrar Grupo</h2>
+    <button mat-icon-button (click)="cerrar()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="form-group">
+    <label>Código:</label>
+    <input type="text" [(ngModel)]="cluster.code" placeholder="Código del grupo" />
+  </div>
+
+  <div class="form-group">
+    <label>Nombre:</label>
+    <input type="text" [(ngModel)]="cluster.name" placeholder="Nombre del grupo" />
+  </div>
+
+  <div class="form-group">
+    <label>Descripción:</label>
+    <textarea [(ngModel)]="cluster.description" placeholder="Descripción opcional"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>Unidad Base:</label>
+    <input type="text" [(ngModel)]="cluster.unit_base" placeholder="Unidad base" />
+  </div>
+
+  <!-- BOTONES -->
+  <div class="actions">
+    <button mat-button color="warn" (click)="cancelar()">Cancelar</button>
+    <button mat-button color="primary" [disabled]="loading" (click)="guardar()">Guardar</button>
+  </div>
+
+</div>

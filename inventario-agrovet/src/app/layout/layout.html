@@ -1,0 +1,14 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav mode="side" opened class="sidebar-container">
+    <!-- Mantenemos el sidebar siempre abierto -->
+   <app-sidebar></app-sidebar>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content-container">
+    <app-header></app-header>
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

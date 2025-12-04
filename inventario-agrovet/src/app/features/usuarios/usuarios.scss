@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.usuarios-main {
+  display: flex;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 20px auto;
+}
+
+/* Ajustar el ancho relativo */
+.usuarios-left {
+  flex: 1.5;  // más angosta que la derecha
+}
+
+.usuarios-right {
+  flex: 2.5; // formulario más ancho
+  padding: 15px;
+  border-left: 1px solid #ddd;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 14px;
+    color: #333;
+  }
+
+  th {
+    background-color: #e8ce23;
+    color: #fff;
+  }
+
+  tbody tr:hover {
+    background-color: #f1f3f5;
+  }
+
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+}

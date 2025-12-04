@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+.tabla-container {
+  width: 100%;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+
+  .tabla-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .titulo {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+  }
+
+  .tabla-wrapper {
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th, td {
+        padding: 8px 12px;
+        text-align: left;
+      }
+
+      th {
+        background: #f0f0f0;
+      }
+    }
+  }
+}

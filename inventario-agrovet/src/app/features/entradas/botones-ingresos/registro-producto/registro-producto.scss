@@ -1,0 +1,91 @@
+:host {
+  display: block;
+  max-width: 450px; // limita el ancho total del formulario
+  margin: 0 auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  button {
+    mat-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+.content {
+  padding-top: 10px;
+}
+
+.full {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 12px;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+
+  .mat-form-field-wrapper {
+    input,
+    select,
+    textarea {
+      font-size: 1rem;
+      padding: 6px 10px;
+      box-sizing: border-box;
+    }
+  }
+}
+
+.image-box {
+  margin-top: 10px;
+  text-align: center;
+
+  .img-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 8px 14px;
+    background: #eee;
+    border-radius: 6px;
+  }
+
+  .preview {
+    margin-top: 10px;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+
+  button {
+    min-width: 100px;
+    font-weight: 500;
+  }
+}

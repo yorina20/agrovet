@@ -1,0 +1,41 @@
+/* Contenedor para alinear el título y el botón de cierre */
+:host {
+  display: block;
+  position: relative;
+}
+
+/* Botón de cierre (X) ubicado arriba a la derecha */
+button[mat-icon-button] {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+}
+
+/* Ajuste del título del mat-dialog */
+h2[mat-dialog-title] {
+  margin: 0;
+  padding: 0 40px 0 0; /* deja espacio para la X */
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Campos al 100% */
+.w-100 {
+  width: 100%;
+}
+
+/* Espaciado entre los campos */
+mat-form-field {
+  margin-top: 10px;
+}
+
+/* Fondo del diálogo (opcional si deseas un toque más premium) */
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 12px !important;
+}
+
+/* Botones alineados */
+mat-dialog-actions {
+  padding-top: 16px;
+}

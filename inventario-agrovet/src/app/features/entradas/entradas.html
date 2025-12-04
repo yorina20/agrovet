@@ -1,0 +1,26 @@
+<div class="entradas">
+    <!-- Barra superior con botones -->
+  <app-botones-ingreso
+    (nuevo)="onNuevoIngreso()"
+    (guardar)="onGuardarIngreso()"
+    (cancelar)="onCancelarIngreso()">
+  </app-botones-ingreso>
+  <!-- Formulario de ingreso -->
+ <app-formulario-ingreso
+    >
+  </app-formulario-ingreso> 
+
+
+
+  <!-- Tabla principal -->
+  <app-tabla-ingreso #tablaIngreso></app-tabla-ingreso>
+
+  <!-- Tablas secundarias -->
+  <div class="tablas-secundarias">
+    <app-tabla-subcategorias></app-tabla-subcategorias>
+    <app-tabla-categorias></app-tabla-categorias>
+    <tabla-proveedor></tabla-proveedor>
+    <tabla-medida></tabla-medida>
+    <!--  <tabla-presentacion></tabla-presentacion>-->
+  </div>
+</div>

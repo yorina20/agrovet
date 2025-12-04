@@ -1,0 +1,141 @@
+:host {
+  display: block;
+}
+/* ============================
+   CONTENEDOR PRINCIPAL
+   ============================ */
+.form-container {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.10),
+    0 1px 3px rgba(0,0,0,0.06);
+  animation: fadeIn 0.25s ease-out;
+  box-sizing: border-box;
+}
+
+/* Animación suave al abrir */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 26px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  letter-spacing: -0.5px;
+}
+
+/* ============================
+   FILAS DE INPUTS
+   ============================ */
+.row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+
+  label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 6px;
+  }
+
+  input,
+  select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1.5px solid #ced4da;
+    font-size: 15px;
+    background: #fdfdfd;
+    transition: all 0.25s ease;
+
+    &:focus {
+      border-color: #3f51b5;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15);
+      outline: none;
+    }
+
+    &:hover {
+      border-color: #9aa3b5;
+    }
+  }
+}
+
+/* ============================
+   BOTONES
+   ============================ */
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+
+  button {
+    flex: 1;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s ease;
+  }
+
+  /* Botón guardar */
+  .btn-guardar {
+    background: #3f51b5;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #324296;
+      transform: translateY(-2px);
+    }
+
+    &:disabled {
+      background: #b6b9cc;
+      cursor: not-allowed;
+      transform: none;
+    }
+  }
+
+  /* Botón cancelar */
+  .btn-cancelar {
+    background: #e6e6e6;
+    color: #333;
+
+    &:hover {
+      background: #d0d0d0;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .buttons {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}

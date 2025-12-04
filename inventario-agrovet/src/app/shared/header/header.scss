@@ -1,0 +1,19 @@
+mat-toolbar {
+  background-color: #e6b011 !important;
+  color: rgb(20, 20, 20) !important;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+
+.header-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

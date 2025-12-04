@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  button {
+    color: #f44336;
+  }
+}
+
+.full-width {
+  width: 100%;
+}

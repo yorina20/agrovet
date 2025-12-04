@@ -1,0 +1,143 @@
+<div class="tabla-container mat-elevation-z2">
+  <div class="tabla-header">
+    <h3>Lista de productos ingresados</h3>
+    <div class="acciones-header">
+      <mat-form-field appearance="outline" class="buscador">
+        <mat-label>Buscar producto</mat-label>
+        <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Buscar..." />
+        <button mat-icon-button matSuffix><mat-icon>search</mat-icon></button>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filtro">
+        <mat-label>Filtrar por categoría</mat-label>
+        <mat-select (selectionChange)="filtrarCategoria($event.value)">
+          <mat-option value="">Todas</mat-option>
+          <mat-option *ngFor="let cat of listaCategorias" [value]="cat">{{ cat }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-icon-button color="warn" (click)="eliminarSeleccionados()" matTooltip="Eliminar seleccionados">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" matSort class="full-width">
+
+    <!-- Selección -->
+    <ng-container matColumnDef="select">
+      <th mat-header-cell *matHeaderCellDef>
+        <mat-checkbox (change)="toggleAll()" [checked]="isAllSelected()" [indeterminate]="isPartialSelected()"></mat-checkbox>
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox [(ngModel)]="row.seleccionado"></mat-checkbox>
+      </td>
+    </ng-container>
+
+    <!-- ID -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+      <td mat-cell *matCellDef="let e"> {{ e.id }} </td>
+    </ng-container>
+
+    <!-- IMAGEN -->
+    <ng-container matColumnDef="imagen">
+      <th mat-header-cell *matHeaderCellDef> Imagen </th>
+      <td mat-cell *matCellDef="let e">
+        <img *ngIf="e.product?.image_url" [src]="e.product.image_url" alt="Imagen" width="50" />
+        <span *ngIf="!e.product?.image_url" class="muted">sin imagen</span>
+      </td>
+    </ng-container>
+
+    <!-- NOMBRE -->
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Producto </th>
+      <td mat-cell *matCellDef="let e"> {{ e.product?.name ?? '—' }} </td>
+    </ng-container>
+
+    <!-- DESCRIPCIÓN -->
+    <ng-container matColumnDef="descripcion">
+      <th mat-header-cell *matHeaderCellDef> Descripción </th>
+      <td mat-cell *matCellDef="let e"> {{ e.product?.description ?? '—' }} </td>
+    </ng-container>
+
+    <!-- PRESENTACIÓN -->
+    <ng-container matColumnDef="presentacion">
+      <th mat-header-cell *matHeaderCellDef> Presentación </th>
+      <td mat-cell *matCellDef="let e"> {{ e.unitPresentation?.name ?? '—' }} </td>
+    </ng-container>
+
+    <!-- CANTIDAD -->
+    <ng-container matColumnDef="cantidad">
+      <th mat-header-cell *matHeaderCellDef> Cantidad </th>
+      <td mat-cell *matCellDef="let e"> {{ e.quantity }} </td>
+    </ng-container>
+
+    <!-- PRECIO -->
+    <ng-container matColumnDef="precio">
+      <th mat-header-cell *matHeaderCellDef> Precio compra </th>
+      <td mat-cell *matCellDef="let e"> S/. {{ e.unit_price | number:'1.2-2' }} </td>
+    </ng-container>
+
+    <!-- LOTE -->
+    <ng-container matColumnDef="lote">
+      <th mat-header-cell *matHeaderCellDef> Lote </th>
+      <td mat-cell *matCellDef="let e"> {{ e.batches?.[0]?.id ?? '—' }} </td>
+    </ng-container>
+
+    <!-- VENCIMIENTO -->
+    <ng-container matColumnDef="fechaV">
+      <th mat-header-cell *matHeaderCellDef> Fecha Venc. </th>
+      <td mat-cell *matCellDef="let e"> {{ e.batches?.[0]?.expiration_date ?? '—' }} </td>
+    </ng-container>
+
+    <!-- FECHA INGRESO -->
+    <ng-container matColumnDef="fechaIngreso">
+      <th mat-header-cell *matHeaderCellDef> Fecha ingreso </th>
+      <td mat-cell *matCellDef="let e"> {{ e.entry?.entryDate ?? '—' }} </td>
+    </ng-container>
+
+    <!-- PROVEEDOR -->
+    <ng-container matColumnDef="proveedor">
+      <th mat-header-cell *matHeaderCellDef> Proveedor </th>
+      <td mat-cell *matCellDef="let e"> {{ e.entry?.supplier?.name ?? '—' }} </td>
+    </ng-container>
+
+    <!-- CATEGORÍA -->
+    <ng-container matColumnDef="categoria">
+      <th mat-header-cell *matHeaderCellDef> Categoría </th>
+      <td mat-cell *matCellDef="let e"> {{ e.product?.subcategory?.category?.name ?? '—' }} </td>
+    </ng-container>
+
+    <!-- SUBCATEGORÍA -->
+    <ng-container matColumnDef="subcategoria">
+      <th mat-header-cell *matHeaderCellDef> Subcategoría </th>
+      <td mat-cell *matCellDef="let e"> {{ e.product?.subcategory?.name ?? '—' }} </td>
+    </ng-container>
+
+    <!-- UBICACIÓN -->
+    <ng-container matColumnDef="ubicacion">
+      <th mat-header-cell *matHeaderCellDef> Ubicación </th>
+      <td mat-cell *matCellDef="let e"> {{ e.storage_location ?? '—' }} </td>
+    </ng-container>
+
+    <!-- STOCK ACTUAL -->
+    <ng-container matColumnDef="stockActual">
+      <th mat-header-cell *matHeaderCellDef> Stock actual </th>
+      <td mat-cell *matCellDef="let e"> {{ e.stockActual ?? '—' }} </td>
+    </ng-container>
+
+    <!-- ACCIONES -->
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let e">
+        <button mat-icon-button color="primary" (click)="editar(e)"><mat-icon>edit</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator #paginator [pageSizeOptions]="[5,10,20]" showFirstLastButtons></mat-paginator>
+</div>

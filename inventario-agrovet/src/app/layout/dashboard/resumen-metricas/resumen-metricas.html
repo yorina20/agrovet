@@ -1,0 +1,9 @@
+ <div class="resumen-container">
+      @for (card of cards; track card.key) {
+        <mat-card class="card {{ card.key }}">
+          <mat-icon>{{ card.icon }}</mat-icon>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.value }}</p>
+        </mat-card>
+      }
+    </div>
